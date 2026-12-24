@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>One Breath: interactive training sample</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#04090b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2304201f'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%234fdcd6' stroke-width='4'/%3E%3C/svg%3E">
+<meta property="og:title" content="One Breath">
+<meta property="og:description" content="A doctor has a question about an inhaler. You have three minutes to help.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head><body data-doctor="3d">
+<canvas id="c" aria-label="3D scene"></canvas><video id="clip" playsinline hidden></video>
+<div id="shade"></div><div id="labels" aria-hidden="true"></div>
+<header><span id="name">One Breath</span><span id="dots" role="img" aria-label="Progress"></span><span class="tools"><button id="skip" type="button">Skip</button><button id="snd" type="button" aria-pressed="true">Sound on</button></span></header>
+<main>
+ <section id="intro"><h1>One Breath</h1><p>A doctor has a question about an inhaler. You have three minutes to help.</p><button id="start" type="button" class="go" disabled>Loading</button><small>Best with sound. On a phone, turn it sideways.</small></section>
+ <section id="ask" hidden><h2 id="q"></h2><div id="opts"></div><p id="fb" role="status"></p><button id="next" type="button" class="go" hidden>Continue</button></section>
+ <section id="breath" hidden><div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="t" cx="100" cy="100" r="86"/><path id="zone"/><circle id="arc" cx="100" cy="100" r="86" pathLength="100"/></svg><b id="rt">Ready</b></div>
+  <div class="bt"><button id="in" type="button">Breathe in</button><button id="press" type="button">Press</button></div><p id="bfb" role="status"></p><div class="bt2"><button id="again" type="button" hidden>Try again</button><button id="showme" type="button" hidden>Show me the timing</button></div></section>
+ <section id="end" hidden><h2>You helped the doctor find the real problem.</h2><div id="skills"></div><p class="line">Any device. Any language. Your training.</p><div class="row"><button id="mgr" type="button" class="go">See the manager's view</button><button id="replay" type="button">Play again</button></div></section>
+</main>
+<p id="cap" aria-live="polite"></p>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="mt" hidden><div>
+ <div class="mh"><h2 id="mt">Most of the team missed the breath on the first try.</h2><button id="close" type="button">Close</button></div>
+ <p class="s">Sample data. A team of 24 medical representatives.</p>
+ <div class="figs"><p><b>21 of 24</b>have finished</p><p><b>9 of 21</b>timed the breath first try</p><p><b>18 of 21</b>chose to report first try</p></div>
+ <h3>Right on the first try</h3><div id="bars"></div>
+ <h3>What to do next</h3><p>Coach inhaler timing in the next team meeting. Three people have not started: send them the link.</p>
+ <h3>Your own run</h3><p id="you"></p>
+ <h3>Credits</h3><p class="cr">Anatomy: Browne K, Schlehlein H and others, <a href="https://humanatlas.io/3d-reference-library">3D Reference Object Library</a>, Human Reference Atlas (HuBMAP), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, simplified and recoloured. Doctor model: MakeHuman (CC0). Studio light: Poly Haven (CC0). 3D library: three.js. Voices: ElevenLabs.</p></div></div>
+<footer><span>Educational sample. Not medical advice. Generic device, no product shown.</span><span id="by" hidden>HariKrishna AI Studios · 94088 77393</span></footer>
+<script type="module" src="app.js"></script>
+</body></html>
